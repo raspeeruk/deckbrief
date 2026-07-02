@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { NewsletterForm } from '@/components/newsletter-form'
 
 export default function LandingPage() {
   return (
@@ -401,6 +402,15 @@ export default function LandingPage() {
       <footer className="max-w-[1200px] mx-auto px-6 py-12">
         <div className="h-[2px] bg-[#1A1A18] mb-0.5" />
         <div className="h-px bg-[#1A1A18] mb-8" />
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-10">
+          <div>
+            <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-2">The monthly brief</p>
+            <p className="font-[family-name:var(--font-body)] text-sm text-[#6B6456] max-w-[380px] leading-relaxed">
+              One email a month on writing updates your investors actually read. No fluff, unsubscribe anytime.
+            </p>
+          </div>
+          <NewsletterForm />
+        </div>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-0.5 h-4 bg-[#C8102E]" />
