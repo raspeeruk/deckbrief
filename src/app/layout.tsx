@@ -1,3 +1,4 @@
+import ConsentScript from "next/script";
 import type { Metadata } from 'next'
 import { Playfair_Display, Lora, DM_Sans } from 'next/font/google'
 import './globals.css'
@@ -45,6 +46,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfairDisplay.variable} ${lora.variable} ${dmSans.variable}`}>
       <head>
+        <ConsentScript
+          id="roger-group-consent"
+          src="https://rogerson-signups.netlify.app/consent-widget.js"
+          strategy="beforeInteractive"
+          data-brand="BoardBrief"
+          data-domain="deckbrief.com"
+          data-analytics="true"
+          data-marketing="false"
+        />
         {GA4_ID && (
           <>
             <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} />
