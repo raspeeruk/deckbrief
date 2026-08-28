@@ -1,6 +1,6 @@
-import Anthropic from '@anthropic-ai/sdk'
 import { nanoid } from 'nanoid'
 import { z } from 'zod'
+import { createAnthropicMessage } from '@/lib/ai/client'
 import type { BoardUpdateDTO, BoardUpdateFormInput, MetricValue } from '@/types/board'
 
 export interface BoardPipelineProgress {
@@ -64,8 +64,6 @@ const ClaudeOutputSchema = z.object({
 })
 
 async function callClaude(input: BoardUpdateFormInput): Promise<ClaudeOutput> {
-  const client = new Anthropic()
-
   const metricsText = formatMetricsForPrompt(input)
   const highlights = splitLines(input.highlightsRaw)
   const challenges = splitLines(input.challengesRaw)
@@ -99,13 +97,13 @@ Rules:
 - Refine the founder's raw asks into specific, actionable requests
 - Keep highlights to genuine wins, not fluff`
 
-  const message = await client.messages.create({
-    model: 'claude-sonnet-4-5',
+  const message = await createAnthropicMessage({
+    model: 'claude-sonnet-4-5-20250929',
     max_tokens: 1024,
     messages: [{ role: 'user', content: prompt }],
   })
 
-  const text = message.content[0].type === 'text' ? message.content[0].text : ''
+  const text = message.content[0]?.type === 'text' ? message.content[0].text || '' : ''
 
   // Strip any markdown code fences if model adds them
   const cleaned = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim()

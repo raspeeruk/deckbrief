@@ -1,21 +1,19 @@
-import { getClient } from './client'
+import { createAnthropicMessage } from './client'
 import { COLUMN_DETECTION_PROMPT } from './prompts'
 import type { ColumnMapping, StandardField } from '@/types'
 
 const VALID_FIELDS: StandardField[] = ['name', 'title', 'department', 'reports_to', 'email', 'location', 'employee_id', 'ignore']
 
 export async function detectColumnsWithAI(headers: string[]): Promise<ColumnMapping> {
-  const client = getClient()
-
   const prompt = COLUMN_DETECTION_PROMPT.replace('{headers}', JSON.stringify(headers))
 
-  const response = await client.messages.create({
+  const response = await createAnthropicMessage({
     model: 'claude-haiku-4-5-20251001',
     max_tokens: 1024,
     messages: [{ role: 'user', content: prompt }],
   })
 
-  const text = response.content[0].type === 'text' ? response.content[0].text : ''
+  const text = response.content[0]?.type === 'text' ? response.content[0].text || '' : ''
 
   try {
     // Extract JSON from response

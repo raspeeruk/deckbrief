@@ -174,8 +174,8 @@ export default function MetricsFormPage() {
       })
 
       if (!res.ok) {
-        const data = await res.json()
-        throw new Error(data.error || 'Processing failed')
+        const data = await res.json().catch(() => null)
+        throw new Error(data?.error || 'Processing failed')
       }
 
       const reader = res.body?.getReader()
