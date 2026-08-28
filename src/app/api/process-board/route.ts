@@ -8,16 +8,26 @@ export async function POST(req: NextRequest) {
   try {
     const input = await req.json() as BoardUpdateFormInput
 
-    if (!input.companyName || !input.period || !input.mrr) {
+    const textFields = [input.companyName, input.period, input.highlightsRaw, input.challengesRaw, input.asksRaw, input.nextMonthGoalsRaw, input.founderNotes]
+    const numericFields = [input.mrr, input.arr, input.burnRate, input.runway, input.headcount, input.customers, input.churn, input.nrr]
+    if (!input.companyName || !input.period || !input.mrr
+      || input.companyName.length > 120 || input.period.length > 40
+      || textFields.some(value => typeof value !== 'string' || value.length > 5000)
+      || numericFields.some(value => typeof value !== 'number' || !Number.isFinite(value) || Math.abs(value) > 1_000_000_000_000)) {
       return new Response(
-        JSON.stringify({ error: 'companyName, period, and mrr are required' }),
+        JSON.stringify({ error: 'Enter valid metrics and keep each notes field under 5,000 characters' }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       )
     }
 
-    // Get current user (optional — demo mode if no auth)
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+      return new Response(JSON.stringify({ error: 'Authentication required' }), {
+        status: 401,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    }
 
     const encoder = new TextEncoder()
 
@@ -32,7 +42,7 @@ export async function POST(req: NextRequest) {
             send({ type: 'progress', ...progress })
           })
 
-          await setBoardUpdate(update, user?.id)
+          await setBoardUpdate(update, user.id)
 
           send({ type: 'progress', step: 'Complete', progress: 100 })
           send({ type: 'complete', updateId: update.id })

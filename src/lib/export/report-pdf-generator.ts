@@ -1,5 +1,5 @@
 import { jsPDF } from 'jspdf'
-import type { MarketReport, OrgSection, PersonEntry, ClientBranding } from '@/types'
+import type { MarketReport, PersonEntry, ClientBranding } from '@/types'
 
 // Report colors
 const TEAL = { r: 13, g: 115, b: 119 }        // #0D7377

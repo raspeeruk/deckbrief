@@ -5,77 +5,56 @@ import type { BoardUpdateDTO } from '@/types/board'
 
 export async function getBoardUpdate(id: string): Promise<BoardUpdateDTO | null> {
   const supabase = await createClient()
-  const { data } = await supabase
-    .from('board_updates')
-    .select('*')
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return null
+
+  const { data, error } = await supabase
+    .from('reports')
+    .select('organizations,client_branding')
     .eq('id', id)
+    .eq('user_id', user.id)
     .single()
 
-  if (!data) {
-    return getDemoUpdate(id)
-  }
+  if (error || data?.client_branding?.kind !== 'boardbrief') return null
 
-  return data.update_data as BoardUpdateDTO
+  return Array.isArray(data.organizations) ? data.organizations[0] as BoardUpdateDTO : null
 }
 
 export async function setBoardUpdate(update: BoardUpdateDTO, userId?: string): Promise<void> {
-  if (!userId) {
-    await setDemoUpdate(update.id, update)
-    return
-  }
+  if (!userId) throw new Error('Authentication required')
 
   const supabase = await createClient()
   const row = {
     id: update.id,
     user_id: userId,
-    company_name: update.companyName,
-    period: update.period,
-    update_data: update,
+    title: update.companyName,
+    date: update.period,
+    organizations: [update],
+    client_branding: { kind: 'boardbrief', schema_version: 1 },
     updated_at: new Date().toISOString(),
   }
 
-  await supabase.from('board_updates').upsert(row)
+  const { error } = await supabase.from('reports').upsert(row)
+  if (error) throw error
 }
 
 export async function getUserBoardUpdates(userId: string): Promise<BoardUpdateDTO[]> {
   const supabase = await createClient()
-  const { data } = await supabase
-    .from('board_updates')
-    .select('*')
+  const { data, error } = await supabase
+    .from('reports')
+    .select('organizations,client_branding')
     .eq('user_id', userId)
+    .contains('client_branding', { kind: 'boardbrief' })
     .order('updated_at', { ascending: false })
 
-  if (!data) return []
-  return data.map(d => d.update_data as BoardUpdateDTO)
+  if (error || !data) return []
+  return data.flatMap(row => Array.isArray(row.organizations) && row.organizations[0]
+    ? [row.organizations[0] as BoardUpdateDTO]
+    : [])
 }
 
 export async function deleteBoardUpdate(id: string): Promise<void> {
   const supabase = await createClient()
-  await supabase.from('board_updates').delete().eq('id', id)
-}
-
-// ────── DEMO STORAGE (anonymous, 2hr TTL) ──────
-
-async function setDemoUpdate(id: string, data: unknown): Promise<void> {
-  const supabase = await createClient()
-  await supabase.from('demo_sessions').upsert({
-    id,
-    data,
-    type: 'board_update',
-    expires_at: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(),
-  })
-}
-
-async function getDemoUpdate(id: string): Promise<BoardUpdateDTO | null> {
-  const supabase = await createClient()
-  const { data } = await supabase
-    .from('demo_sessions')
-    .select('*')
-    .eq('id', id)
-    .eq('type', 'board_update')
-    .gt('expires_at', new Date().toISOString())
-    .single()
-
-  if (!data) return null
-  return data.data as BoardUpdateDTO
+  const { error } = await supabase.from('reports').delete().eq('id', id)
+  if (error) throw error
 }

@@ -21,7 +21,7 @@ export default function LandingPage() {
             href="/auth/signup"
             className="font-[family-name:var(--font-data)] text-sm font-semibold bg-[#1A1A18] text-white px-5 py-2.5 rounded hover:bg-[#C8102E] transition-colors"
           >
-            Start free
+            Join beta
           </Link>
         </div>
       </nav>
@@ -42,21 +42,21 @@ export default function LandingPage() {
               The investor<br/>update your<br/>board actually<br/>wants to read.
             </h1>
             <p className="font-[family-name:var(--font-body)] text-lg text-[#6B6456] leading-relaxed max-w-[460px] mb-10">
-              Paste your MRR, burn, headcount, milestones. BoardBrief formats
-              a Sequoia-style monthly update with AI — honest, specific, done
-              in under 60 seconds.
+              Paste your MRR, burn, headcount, and milestones. BoardBrief uses
+              AI to draft a structured monthly update you can review and
+              export for your investors.
             </p>
             <div className="flex items-center gap-4 flex-wrap">
               <Link
                 href="/auth/signup"
                 className="font-[family-name:var(--font-data)] inline-flex items-center gap-2 bg-[#C8102E] text-white px-8 py-4 rounded font-semibold hover:bg-[#A00E26] transition-colors text-sm"
               >
-                Generate your first update free
+                Create your first update
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>
               </Link>
-              <span className="font-[family-name:var(--font-data)] text-xs text-[#6B6456]">No credit card required</span>
+              <span className="font-[family-name:var(--font-data)] text-xs text-[#6B6456]">Free during beta · no credit card</span>
             </div>
           </div>
 
@@ -151,9 +151,9 @@ export default function LandingPage() {
       <section className="max-w-[1200px] mx-auto px-6 py-24">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
           {[
-            { old: '2-4 hours', new: 'Under 60s', desc: 'Time to write a complete investor update' },
-            { old: 'Every month', new: 'Automatic', desc: 'Format, metrics, narrative — handled by AI' },
-            { old: 'Dreaded task', new: 'Actually done', desc: 'Founders who hate writing still send great updates' },
+            { old: 'Blank page', new: 'First draft', desc: 'Start with your numbers and notes, not an empty document' },
+            { old: 'Manual layout', new: 'Structured', desc: 'Metrics, narrative, highlights, challenges, and asks in one format' },
+            { old: 'Scattered files', new: 'Saved', desc: 'Return to previous updates from your private dashboard' },
           ].map((stat, i) => (
             <div key={i} className={`py-10 px-8 ${i > 0 ? 'border-l border-[#E5E0D5]' : ''}`}>
               <p className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#C8102E] line-through opacity-40 mb-1">{stat.old}</p>
@@ -171,7 +171,7 @@ export default function LandingPage() {
       {/* How it works */}
       <section className="max-w-[1200px] mx-auto px-6 py-24">
         <h2 className="font-[family-name:var(--font-heading)] text-4xl font-bold text-[#1A1A18] mb-4">
-          Four inputs. One perfect update.
+          Four inputs. One structured update.
         </h2>
         <p className="font-[family-name:var(--font-body)] text-[#6B6456] mb-16 max-w-[500px] leading-relaxed">
           No templates. No formatting. Just numbers and notes — BoardBrief does the rest.
@@ -198,34 +198,30 @@ export default function LandingPage() {
 
       <div className="max-w-[1200px] mx-auto px-6"><div className="h-px bg-[#E5E0D5]" /></div>
 
-      {/* Testimonials */}
+      {/* Product principles */}
       <section className="max-w-[1200px] mx-auto px-6 py-24">
         <h2 className="font-[family-name:var(--font-heading)] text-4xl font-bold text-[#1A1A18] mb-16">
-          Founders who stopped dreading Mondays
+          A useful draft, with you in control
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
             {
-              quote: 'I used to cancel calls to write the monthly update. Now it takes 90 seconds and my investors say the quality has gone up.',
-              role: 'Founder & CEO',
-              sector: 'B2B SaaS, Series A',
+              title: 'Your numbers stay visible',
+              detail: 'The draft keeps the underlying metrics prominent, so readers can separate fact from AI-written commentary.',
             },
             {
-              quote: 'The executive summary BoardBrief writes is better than what I\'d write myself. It leads with the right number every time.',
-              role: 'Co-founder',
-              sector: 'FinTech, Seed',
+              title: 'You review every word',
+              detail: 'BoardBrief creates a starting point. You remain responsible for checking the figures and approving what is shared.',
             },
             {
-              quote: 'Our board actually reads our updates now. Apparently the problem wasn\'t the content — it was the formatting.',
-              role: 'CEO',
-              sector: 'HRtech, Pre-seed',
+              title: 'Export when it is ready',
+              detail: 'Download a PDF and send it through your existing investor or board communication workflow.',
             },
-          ].map((t, i) => (
-            <div key={i} className="border border-[#E5E0D5] bg-white rounded p-8">
+          ].map(item => (
+            <div key={item.title} className="border border-[#E5E0D5] bg-white rounded p-8">
               <div className="h-0.5 w-8 bg-[#C8102E] mb-6" />
-              <p className="font-[family-name:var(--font-body)] text-sm text-[#1A1A18] leading-relaxed mb-6 italic">&ldquo;{t.quote}&rdquo;</p>
-              <p className="font-[family-name:var(--font-data)] text-sm font-semibold text-[#1A1A18]">{t.role}</p>
-              <p className="font-[family-name:var(--font-data)] text-xs text-[#6B6456]">{t.sector}</p>
+              <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold text-[#1A1A18] mb-3">{item.title}</h3>
+              <p className="font-[family-name:var(--font-body)] text-sm text-[#6B6456] leading-relaxed">{item.detail}</p>
             </div>
           ))}
         </div>
@@ -233,61 +229,31 @@ export default function LandingPage() {
 
       <div className="max-w-[1200px] mx-auto px-6"><div className="h-px bg-[#E5E0D5]" /></div>
 
-      {/* Pricing */}
+      {/* Beta access */}
       <section className="max-w-[1200px] mx-auto px-6 py-24">
         <h2 className="font-[family-name:var(--font-heading)] text-4xl font-bold text-[#1A1A18] mb-4">
-          Pricing
+          Free during beta
         </h2>
         <p className="font-[family-name:var(--font-body)] text-[#6B6456] mb-16 max-w-[480px] leading-relaxed">
-          Start free. Upgrade when you need history, custom branding, and team access.
+          BoardBrief is not taking payments while the beta is being validated. Create, save, and export updates without entering card details.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[900px]">
+        <div className="max-w-[520px]">
           {[
             {
-              name: 'Free',
+              name: 'Beta',
               price: '£0',
-              period: 'forever',
-              highlight: false,
-              features: [
-                '3 board updates per month',
-                'PDF export with BoardBrief branding',
-                'All 8 core metrics',
-                'AI narrative generation',
-                '7-day history',
-              ],
-              cta: 'Get started free',
-              href: '/auth/signup',
-            },
-            {
-              name: 'Pro',
-              price: '£19',
-              period: '/month',
+              period: 'during beta',
               highlight: true,
               features: [
-                'Unlimited board updates',
-                'PDF export — your branding, no watermark',
-                'Full update history',
-                'Custom company profile',
-                'Priority Claude processing',
+                'Create and save board updates',
+                'PDF export',
+                'All 8 core metrics',
+                'AI narrative generation',
+                'Private update history',
               ],
-              cta: 'Start 7-day trial',
-              href: '/auth/signup?plan=pro',
-            },
-            {
-              name: 'Team',
-              price: '£49',
-              period: '/month',
-              highlight: false,
-              features: [
-                'Everything in Pro',
-                'Up to 5 companies',
-                'Team member access',
-                'Slack notification when update ready',
-                'Priority support',
-              ],
-              cta: 'Start 7-day trial',
-              href: '/auth/signup?plan=team',
+              cta: 'Join the beta',
+              href: '/auth/signup',
             },
           ].map(plan => (
             <div
@@ -296,7 +262,7 @@ export default function LandingPage() {
             >
               {plan.highlight && (
                 <span className="font-[family-name:var(--font-data)] text-[9px] font-bold text-[#C8102E] uppercase tracking-widest mb-4 block">
-                  Most popular
+                  Public beta
                 </span>
               )}
               <p className={`font-[family-name:var(--font-data)] text-xs font-semibold uppercase tracking-widest mb-4 ${plan.highlight ? 'text-white/60' : 'text-[#6B6456]'}`}>
@@ -350,11 +316,11 @@ export default function LandingPage() {
             },
             {
               q: 'How good is the AI narrative?',
-              a: 'It uses Claude (by Anthropic) with a Sequoia-format prompt. It leads with your most important metric, flags concerning signals like low runway, and makes your asks specific.',
+              a: 'It uses Claude by Anthropic to produce a structured first draft from the numbers and notes you enter. Always check every figure and review the narrative before sharing it.',
             },
             {
-              q: 'Can I edit the output before exporting?',
-              a: 'Yes. The update page shows the AI output and you can regenerate or adjust any section before downloading the PDF.',
+              q: 'Can I review the output before exporting?',
+              a: 'Yes. The update page shows the complete draft before you download the PDF. Editing in place is not part of the current beta, so create a new draft if an input needs changing.',
             },
             {
               q: 'Do my investors see this?',
@@ -362,7 +328,7 @@ export default function LandingPage() {
             },
             {
               q: 'Can I use this for board decks?',
-              a: 'The PDF is board-ready as-is. PPTX export coming soon for founders who want to embed it in a deck.',
+              a: 'Yes. Export a PDF after you have reviewed the draft.',
             },
           ].map(faq => (
             <div key={faq.q} className="border-t border-[#E5E0D5] pt-6">
@@ -380,7 +346,7 @@ export default function LandingPage() {
         <div className="bg-[#1A1A18] rounded p-16 text-center">
           <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-6">Stop procrastinating</p>
           <h2 className="font-[family-name:var(--font-heading)] text-5xl font-bold text-white mb-6 leading-tight">
-            Write it in 60 seconds.<br/>Send it this month.
+            Draft it with your numbers.<br/>Send it in your voice.
           </h2>
           <p className="font-[family-name:var(--font-body)] text-white/60 mb-10 max-w-[460px] mx-auto leading-relaxed">
             Your metrics are already in your head. BoardBrief turns them into
@@ -390,7 +356,7 @@ export default function LandingPage() {
             href="/auth/signup"
             className="font-[family-name:var(--font-data)] inline-flex items-center gap-2 bg-[#C8102E] text-white px-10 py-4 rounded font-semibold hover:bg-[#A00E26] transition-colors text-sm"
           >
-            Generate your first update free
+            Create your first update
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
             </svg>

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(
@@ -28,11 +28,6 @@ export async function middleware(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser()
   const { pathname } = request.nextUrl
 
-  // Demo upload passes through without auth
-  if (pathname.startsWith('/app/upload') && request.nextUrl.searchParams.has('demo')) {
-    return supabaseResponse
-  }
-
   // Protected routes — redirect to login if no auth
   if (pathname.startsWith('/app') && !user) {
     const url = request.nextUrl.clone()
@@ -47,9 +42,20 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url)
   }
 
+  const publicApi = pathname === '/api/newsletter'
+    || pathname === '/api/auth/magic-link'
+    || pathname === '/api/webhooks/stripe'
+  if (pathname.startsWith('/api/') && !publicApi && !user) {
+    return NextResponse.json({ error: 'Authentication required' }, { status: 401 })
+  }
+
+  if (pathname.startsWith('/app/') || pathname.startsWith('/auth/') || pathname.startsWith('/api/')) {
+    supabaseResponse.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  }
+
   return supabaseResponse
 }
 
 export const config = {
-  matcher: ['/app/:path*', '/auth/:path*'],
+  matcher: ['/app/:path*', '/auth/:path*', '/api/:path*'],
 }

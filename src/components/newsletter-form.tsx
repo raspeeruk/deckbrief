@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { trackEvent } from '@/lib/analytics'
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
 
@@ -38,6 +39,7 @@ export function NewsletterForm() {
         setError(typeof data.error === 'string' ? data.error : 'Could not subscribe right now')
         return
       }
+      trackEvent('newsletter_signup', { source: 'footer' })
       setStatus('success')
     } catch {
       setStatus('error')

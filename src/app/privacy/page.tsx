@@ -7,9 +7,9 @@ export const metadata: Metadata = {
 }
 
 const processors = [
-  { name: 'Supabase', detail: 'Runs our database and authentication. Stores your account details, your saved updates, and any branding settings, and sends the magic link emails you use to sign in.' },
-  { name: 'Anthropic', detail: 'Provides the Claude AI model that drafts the narrative in your updates. The metrics and notes you submit are sent to Anthropic only so your brief can be generated.' },
-  { name: 'Stripe', detail: 'Processes subscription payments. Your card details go directly to Stripe and never touch our servers. We store only a Stripe customer reference and your subscription status.' },
+  { name: 'Supabase', detail: 'Runs our database and authentication. Stores your account details, saved updates, and the one-time tokens used for magic-link sign in.' },
+  { name: 'Anthropic', detail: 'Provides the Claude AI model that drafts the narrative in your updates. The metrics and notes you submit are sent to Anthropic only so your brief can be generated. Anthropic says API inputs and outputs are not used for training by default and are normally deleted from its systems within 30 days, subject to its policy exceptions.' },
+  { name: 'Resend', detail: 'Delivers the BoardBrief-branded magic-link emails used to sign in. We send Resend your email address and the secure, single-use sign-in link.' },
   { name: 'Google', detail: 'We use Google Analytics 4 to understand how the site is used (pages viewed, approximate location, device and browser type). This relies on analytics cookies.' },
   { name: 'Netlify', detail: 'Hosts the site and processes submissions from our contact form and newsletter signup. Like any host, it keeps standard server logs that include IP addresses.' },
 ]
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
         <div className="flex items-center gap-6">
           <Link href="/auth/login" className="font-[family-name:var(--font-data)] text-sm font-medium text-[#6B6456] hover:text-[#1A1A18] transition-colors">Login</Link>
           <Link href="/auth/signup" className="font-[family-name:var(--font-data)] text-sm font-semibold bg-[#1A1A18] text-white px-5 py-2.5 rounded hover:bg-[#C8102E] transition-colors">
-            Start free
+            Join beta
           </Link>
         </div>
       </nav>
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
         <p className="font-[family-name:var(--font-body)] text-lg text-[#6B6456] leading-relaxed mb-6">
           BoardBrief exists to turn your numbers into a brief your board wants to read, not to collect data about you. This policy explains what we collect through deckbrief.com, why we collect it, who we share it with, and the choices you have.
         </p>
-        <p className="font-[family-name:var(--font-data)] text-xs text-[#6B6456]">Last updated: 4 July 2026</p>
+        <p className="font-[family-name:var(--font-data)] text-xs text-[#6B6456]">Last updated: 28 August 2026</p>
       </header>
 
       <main className="max-w-[768px] mx-auto px-6 pb-24">
@@ -79,17 +79,12 @@ export default function PrivacyPage() {
 
           <h3 className="font-[family-name:var(--font-heading)] text-base font-bold text-[#1A1A18] mb-2">Account information</h3>
           <p className="font-[family-name:var(--font-body)] text-[#6B6456] leading-relaxed mb-6">
-            When you sign up we collect your email address and, optionally, your company name. We use magic link sign in, so we never collect or store a password. Your account record also holds your subscription status and a Stripe customer reference if you subscribe to a paid plan.
+            When you sign up we collect your email address and, optionally, your company name. We use magic-link sign in, so we never collect or store a password. We also use a one-way hash of your network address for short-lived abuse prevention; the raw address is not stored in that rate-limit record.
           </p>
 
           <h3 className="font-[family-name:var(--font-heading)] text-base font-bold text-[#1A1A18] mb-2">Content you provide</h3>
           <p className="font-[family-name:var(--font-body)] text-[#6B6456] leading-relaxed mb-6">
-            To generate an update you enter company information such as your company name, reporting period, metrics (for example MRR, ARR, burn, runway, headcount, customers, churn, and NRR), and notes covering highlights, challenges, and asks. If you use custom branding, we also store the branding details you add, such as a company name, contact details, an accent colour, and a logo. This content is stored in our database against your account so your update history is available in your dashboard.
-          </p>
-
-          <h3 className="font-[family-name:var(--font-heading)] text-base font-bold text-[#1A1A18] mb-2">Payment information</h3>
-          <p className="font-[family-name:var(--font-body)] text-[#6B6456] leading-relaxed mb-6">
-            Payments are handled by Stripe. Your card number goes directly to Stripe and is never seen or stored by us. We keep only the identifiers Stripe gives us and the status of your subscription.
+            To generate an update you enter company information such as your company name, reporting period, metrics (for example MRR, ARR, burn, runway, headcount, customers, churn, and NRR), and notes covering highlights, challenges, and asks. This content is stored in our database against your account so your update history is available in your dashboard.
           </p>
 
           <h3 className="font-[family-name:var(--font-heading)] text-base font-bold text-[#1A1A18] mb-2">Usage data</h3>
@@ -121,7 +116,7 @@ export default function PrivacyPage() {
             Under UK data protection law (UK GDPR and the Data Protection Act 2018) we rely on the following legal bases:
           </p>
           <ul className="list-disc pl-5 space-y-3 font-[family-name:var(--font-body)] text-[#6B6456] leading-relaxed">
-            <li><span className="font-semibold text-[#1A1A18]">Contract.</span> Providing the service you signed up for: your account, generating your updates, storing your history, and taking payment for paid plans.</li>
+            <li><span className="font-semibold text-[#1A1A18]">Contract.</span> Providing the service you signed up for: your account, generating your updates, and storing your history.</li>
             <li><span className="font-semibold text-[#1A1A18]">Legitimate interests.</span> Understanding how the site is used, keeping the service secure, preventing abuse, and improving the product.</li>
             <li><span className="font-semibold text-[#1A1A18]">Consent.</span> Sending you the newsletter. You can withdraw consent at any time by unsubscribing.</li>
           </ul>
@@ -162,10 +157,10 @@ export default function PrivacyPage() {
           <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#1A1A18] mb-2">How long we keep data</h2>
           <div className="h-0.5 w-12 bg-[#C8102E] mb-8" />
           <ul className="list-disc pl-5 space-y-3 font-[family-name:var(--font-body)] text-[#6B6456] leading-relaxed">
-            <li>Account information and saved updates are kept for as long as your account is active. Plan limits may restrict how much history is visible on the free plan.</li>
-            <li>If you try the product without an account, that anonymous demo data expires automatically after about two hours.</li>
+            <li>Account information and saved updates are kept for as long as your account is active.</li>
+            <li>Abuse-prevention records for magic-link requests expire after ten minutes.</li>
             <li>Newsletter emails are kept until you unsubscribe.</li>
-            <li>If you ask us to delete your account, we delete the personal data and content linked to it, except for records we must keep for legal or accounting reasons (for example invoices).</li>
+            <li>If you ask us to delete your account, we delete the personal data and content linked to it, except for records we must keep for legal reasons.</li>
           </ul>
         </section>
 

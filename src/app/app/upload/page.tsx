@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardTitle } from '@/components/ui/card'
 import { ProgressBar } from '@/components/ui/progress-bar'
 import type { BoardUpdateFormInput } from '@/types/board'
+import { trackEvent } from '@/lib/analytics'
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -165,6 +166,7 @@ export default function MetricsFormPage() {
     }
 
     try {
+      trackEvent('generate_update_started')
       const res = await fetch('/api/process-board', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -206,6 +208,7 @@ export default function MetricsFormPage() {
       }
 
       if (updateId) {
+        trackEvent('generate_update_completed')
         router.push(`/app/board/${updateId}`)
       }
     } catch (e) {

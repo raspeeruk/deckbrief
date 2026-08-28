@@ -80,7 +80,7 @@ export default function QuarterlyBoardReportTemplatePage() {
         <div className="flex items-center gap-6">
           <Link href="/auth/login" className="font-[family-name:var(--font-data)] text-sm font-medium text-[#6B6456] hover:text-[#1A1A18] transition-colors">Login</Link>
           <Link href="/auth/signup" className="font-[family-name:var(--font-data)] text-sm font-semibold bg-[#1A1A18] text-white px-5 py-2.5 rounded hover:bg-[#C8102E] transition-colors">
-            Start free
+            Join beta
           </Link>
         </div>
       </nav>
@@ -182,18 +182,18 @@ export default function QuarterlyBoardReportTemplatePage() {
         </section>
 
         <div className="bg-[#1A1A18] rounded p-8 mb-16">
-          <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-3">DeckBrief</p>
+          <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-3">BoardBrief</p>
           <p className="font-[family-name:var(--font-heading)] text-xl font-bold text-white mb-3 leading-tight">
-            Generate your quarterly board report in minutes, not days
+            Draft the recurring executive update from verified metrics
           </p>
           <p className="font-[family-name:var(--font-body)] text-white/70 text-sm leading-relaxed mb-6">
-            Paste your quarterly metrics — MRR, burn, headcount, milestones — and DeckBrief generates a professional board pack with executive summary, KPI dashboard, financial overview, and strategic framing. PDF and PPTX, ready to send to your board.
+            Enter your core metrics and notes. BoardBrief drafts an executive summary, lays out the KPI grid, keeps your highlights, challenges, and asks visible, and exports a PDF for you to review.
           </p>
           <Link
             href="/auth/signup"
             className="font-[family-name:var(--font-data)] inline-flex items-center gap-2 bg-[#C8102E] text-white px-6 py-3 rounded text-sm font-semibold hover:bg-[#A00E26] transition-colors"
           >
-            Generate Your Board Report Free &rarr;
+            Create a free beta update →
           </Link>
         </div>
 
@@ -299,18 +299,18 @@ export default function QuarterlyBoardReportTemplatePage() {
         </section>
 
         <div className="border border-[#C8102E] rounded p-8">
-          <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-3">Stop building board packs manually</p>
+          <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-3">Stop starting recurring updates from a blank page</p>
           <p className="font-[family-name:var(--font-heading)] text-xl font-bold text-[#1A1A18] mb-3 leading-tight">
-            Your quarterly board report, generated in 60 seconds
+            Your quarterly board report, generated in minutes
           </p>
           <p className="font-[family-name:var(--font-body)] text-sm text-[#6B6456] leading-relaxed mb-6">
-            Paste your quarterly metrics and DeckBrief generates a professional board pack — executive summary, KPI dashboard, financial overview, and strategic framing — formatted as PDF and PPTX, ready to distribute to your directors.
+            Enter your core metrics and notes. BoardBrief drafts an executive summary, lays out the KPI grid, keeps your highlights, challenges, and asks visible, and exports a PDF for you to review.
           </p>
           <Link
             href="/auth/signup"
             className="font-[family-name:var(--font-data)] inline-flex items-center gap-2 bg-[#C8102E] text-white px-6 py-3 rounded text-sm font-semibold hover:bg-[#A00E26] transition-colors"
           >
-            Generate Your Board Report Free &rarr;
+            Create a free beta update →
           </Link>
         </div>
 

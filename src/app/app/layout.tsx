@@ -104,13 +104,6 @@ function AppNav() {
                       Account
                     </Link>
                     <Link
-                      href="/app/settings/branding"
-                      onClick={() => setMenuOpen(false)}
-                      className="block px-3 py-2 text-sm text-[#1A1A1A] hover:bg-[#F0EFEC] transition-colors"
-                    >
-                      Branding
-                    </Link>
-                    <Link
                       href="/app/settings/billing"
                       onClick={() => setMenuOpen(false)}
                       className="block px-3 py-2 text-sm text-[#1A1A1A] hover:bg-[#F0EFEC] transition-colors"

@@ -9,7 +9,6 @@ const IVORY = { r: 244, g: 241, b: 235 }      // #F4F1EB
 const MUTED = { r: 229, g: 224, b: 213 }      // #E5E0D5
 const WHITE = { r: 255, g: 255, b: 255 }
 const TEXT_SEC = { r: 107, g: 100, b: 86 }    // #6B6456
-const SURFACE = { r: 250, g: 250, b: 250 }
 
 // A4 portrait dimensions in mm
 const W = 210

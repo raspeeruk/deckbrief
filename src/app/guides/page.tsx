@@ -122,7 +122,7 @@ export default function GuidesIndexPage() {
         <div className="flex items-center gap-6">
           <Link href="/auth/login" className="font-[family-name:var(--font-data)] text-sm font-medium text-[#6B6456] hover:text-[#1A1A18] transition-colors">Login</Link>
           <Link href="/auth/signup" className="font-[family-name:var(--font-data)] text-sm font-semibold bg-[#1A1A18] text-white px-5 py-2.5 rounded hover:bg-[#C8102E] transition-colors">
-            Start free
+            Join beta
           </Link>
         </div>
       </nav>
@@ -181,18 +181,18 @@ export default function GuidesIndexPage() {
         })}
 
         <div className="bg-[#1A1A18] rounded p-8 mt-8">
-          <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-3">DeckBrief</p>
+          <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-3">BoardBrief</p>
           <p className="font-[family-name:var(--font-heading)] text-xl font-bold text-white mb-3 leading-tight">
-            Stop building board packs manually
+            Stop starting recurring updates from a blank page
           </p>
           <p className="font-[family-name:var(--font-body)] text-white/70 text-sm leading-relaxed mb-6">
-            Paste your metrics — MRR, burn, headcount, milestones — and DeckBrief generates a professional board report with executive summary, KPI dashboard, financial overview, and strategic framing. PDF and PPTX, ready to send to your investors.
+            Enter your core metrics and notes. BoardBrief drafts an executive summary, lays out the KPI grid, keeps your highlights, challenges, and asks visible, and exports a PDF for you to review.
           </p>
           <Link
             href="/auth/signup"
             className="font-[family-name:var(--font-data)] inline-flex items-center gap-2 bg-[#C8102E] text-white px-6 py-3 rounded text-sm font-semibold hover:bg-[#A00E26] transition-colors"
           >
-            Generate Your Board Report Free &rarr;
+            Create a free beta update →
           </Link>
         </div>
 

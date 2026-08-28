@@ -29,7 +29,7 @@ export default function AccountSettingsPage() {
             Plan
           </label>
           <p className="text-sm text-[#1A1A1A] bg-[#FAFAF8] border border-[#E2E1DE] rounded-md px-3 py-2 capitalize">
-            {tier === 'trial' ? 'Free Trial' : tier === 'trial_expired' ? 'Trial Expired' : tier === 'pro' ? 'Professional' : 'Demo'}
+            {tier === 'demo' ? 'Signed out' : 'Free beta'}
           </p>
         </div>
 

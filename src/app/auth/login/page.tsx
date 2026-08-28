@@ -2,29 +2,32 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/client'
+import { trackEvent } from '@/lib/analytics'
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [website, setWebsite] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
     setLoading(true)
 
-    const supabase = createClient()
-    const { error: authError } = await supabase.auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+    const response = await fetch('/api/auth/magic-link', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ intent: 'login', email, website }),
     })
+    const data = await response.json().catch(() => ({}))
 
     setLoading(false)
-    if (authError) {
-      setError(authError.message)
+    if (!response.ok) {
+      setError(typeof data.error === 'string' ? data.error : 'Could not send a sign-in link')
     } else {
+      trackEvent('magic_link_requested', { intent: 'login' })
       setSent(true)
     }
   }
@@ -82,6 +85,16 @@ export default function LoginPage() {
               placeholder="you@company.com"
               className="w-full text-sm border border-[#E5E0D5] rounded-md px-3 py-2.5 bg-white text-[#1A1A18] placeholder:text-[#6B6456]/50 focus:outline-none focus:ring-2 focus:ring-[#C8102E] mb-4"
             />
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={event => setWebsite(event.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="sr-only"
+            />
 
             {error && (
               <p className="text-sm text-[#C8102E] mb-4">{error}</p>
@@ -97,7 +110,7 @@ export default function LoginPage() {
           </form>
 
           <p className="text-xs text-[#6B6456] text-center mt-5">
-            No account? <Link href="/auth/signup" className="text-[#C8102E] font-medium hover:underline">Start free trial</Link>
+            No account? <Link href="/auth/signup" className="text-[#C8102E] font-medium hover:underline">Join the free beta</Link>
           </p>
         </div>
       </div>

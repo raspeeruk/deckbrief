@@ -70,7 +70,7 @@ export default function CapTableForBoardMeetingsPage() {
         <div className="flex items-center gap-6">
           <Link href="/auth/login" className="font-[family-name:var(--font-data)] text-sm font-medium text-[#6B6456] hover:text-[#1A1A18] transition-colors">Login</Link>
           <Link href="/auth/signup" className="font-[family-name:var(--font-data)] text-sm font-semibold bg-[#1A1A18] text-white px-5 py-2.5 rounded hover:bg-[#C8102E] transition-colors">
-            Start free
+            Join beta
           </Link>
         </div>
       </nav>
@@ -180,18 +180,18 @@ export default function CapTableForBoardMeetingsPage() {
         </section>
 
         <div className="bg-[#1A1A18] rounded p-8 mb-16">
-          <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-3">DeckBrief</p>
+          <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-3">BoardBrief</p>
           <p className="font-[family-name:var(--font-heading)] text-xl font-bold text-white mb-3 leading-tight">
-            Cap table slide included in every board report
+            Keep verified ownership beside your recurring update
           </p>
           <p className="font-[family-name:var(--font-body)] text-white/70 text-sm leading-relaxed mb-6">
-            DeckBrief generates a formatted cap table slide alongside your board report — showing basic and fully-diluted ownership, option pool status, and a waterfall summary.
+            Enter your core metrics and notes. BoardBrief drafts an executive summary, lays out the KPI grid, keeps your highlights, challenges, and asks visible, and exports a PDF for you to review.
           </p>
           <Link
             href="/auth/signup"
             className="font-[family-name:var(--font-data)] inline-flex items-center gap-2 bg-[#C8102E] text-white px-6 py-3 rounded text-sm font-semibold hover:bg-[#A00E26] transition-colors"
           >
-            Generate Your Board Report Free →
+            Create a free beta update →
           </Link>
         </div>
 
@@ -213,16 +213,16 @@ export default function CapTableForBoardMeetingsPage() {
         <div className="border border-[#C8102E] rounded p-8">
           <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-3">Complete board pack</p>
           <p className="font-[family-name:var(--font-heading)] text-xl font-bold text-[#1A1A18] mb-3 leading-tight">
-            Cap table, financials, KPIs — all in one board report
+            Put recurring metrics in a consistent format
           </p>
           <p className="font-[family-name:var(--font-body)] text-sm text-[#6B6456] leading-relaxed mb-6">
-            DeckBrief generates your complete board pack including the cap table slide, financial summary, and KPI dashboard from a single metrics input.
+            Enter your core metrics and notes. BoardBrief drafts an executive summary, lays out the KPI grid, keeps your highlights, challenges, and asks visible, and exports a PDF for you to review.
           </p>
           <Link
             href="/auth/signup"
             className="font-[family-name:var(--font-data)] inline-flex items-center gap-2 bg-[#C8102E] text-white px-6 py-3 rounded text-sm font-semibold hover:bg-[#A00E26] transition-colors"
           >
-            Generate Your Board Report Free →
+            Create a free beta update →
           </Link>
         </div>
 

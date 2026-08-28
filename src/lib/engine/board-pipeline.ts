@@ -1,5 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { nanoid } from 'nanoid'
+import { z } from 'zod'
 import type { BoardUpdateDTO, BoardUpdateFormInput, MetricValue } from '@/types/board'
 
 export interface BoardPipelineProgress {
@@ -54,6 +55,14 @@ interface ClaudeOutput {
   nextMonthGoals: string[]
 }
 
+const ClaudeOutputSchema = z.object({
+  executiveSummary: z.string().min(1).max(1200),
+  highlights: z.array(z.string().min(1).max(500)).max(5),
+  challenges: z.array(z.string().min(1).max(500)).max(4),
+  asks: z.array(z.string().min(1).max(500)).max(3),
+  nextMonthGoals: z.array(z.string().min(1).max(500)).max(5),
+})
+
 async function callClaude(input: BoardUpdateFormInput): Promise<ClaudeOutput> {
   const client = new Anthropic()
 
@@ -68,10 +77,11 @@ ${metricsText}
 
 Key highlights: ${highlights.join('; ')}
 Challenges: ${challenges.join('; ')}
+Founder asks: ${asks.join('; ')}
 Next month goals: ${nextGoals.join('; ')}
 Raw notes from founder: ${input.founderNotes || '(none)'}
 
-Write a clear, honest investor update following the Sequoia format. Be direct and specific — investors hate vague updates.
+Write a clear, honest investor update. Be direct, specific, and faithful to the founder's inputs.
 
 Return ONLY valid JSON (no markdown, no code fences) with these exact fields:
 {
@@ -101,7 +111,7 @@ Rules:
   const cleaned = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim()
 
   try {
-    return JSON.parse(cleaned) as ClaudeOutput
+    return ClaudeOutputSchema.parse(JSON.parse(cleaned))
   } catch {
     // Fallback: return raw content as summary
     return {

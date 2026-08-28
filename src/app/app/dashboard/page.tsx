@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { getUserBoardUpdates } from '@/lib/board-store'
-import { getUserTier, getTrialDaysLeft } from '@/lib/auth/tier'
 import { redirect } from 'next/navigation'
+import { AuthSuccessEvent } from '@/components/analytics/auth-success-event'
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -10,35 +10,11 @@ export default async function DashboardPage() {
 
   if (!user) redirect('/auth/login')
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('*')
-    .eq('id', user.id)
-    .single()
-
-  const tier = getUserTier(profile)
-  const trialDays = getTrialDaysLeft(profile)
   const updates = await getUserBoardUpdates(user.id)
 
   return (
     <div className="max-w-[900px] mx-auto">
-      {/* Trial banner */}
-      {tier === 'trial' && (
-        <div className="mb-6 bg-[#C8102E]/5 border border-[#C8102E]/20 rounded px-5 py-4 flex items-center justify-between">
-          <div>
-            <p className="font-[family-name:var(--font-data)] text-sm font-semibold text-[#1A1A18]">
-              Free trial — {trialDays} day{trialDays !== 1 ? 's' : ''} remaining
-            </p>
-            <p className="font-[family-name:var(--font-data)] text-xs text-[#6B6456]">
-              Upgrade to Pro for unlimited updates, no watermark, and full history.
-            </p>
-          </div>
-          <a href="/api/checkout" className="font-[family-name:var(--font-data)] text-sm font-semibold text-[#C8102E] hover:underline">
-            Upgrade to Pro
-          </a>
-        </div>
-      )}
-
+      <AuthSuccessEvent />
       {/* Header */}
       <div className="mb-8">
         <div className="h-[2px] bg-[#1A1A18] mb-0.5" />

@@ -124,7 +124,7 @@ export default function InvestorUpdateEmailPage() {
         <div className="flex items-center gap-6">
           <Link href="/auth/login" className="font-[family-name:var(--font-data)] text-sm font-medium text-[#6B6456] hover:text-[#1A1A18] transition-colors">Login</Link>
           <Link href="/auth/signup" className="font-[family-name:var(--font-data)] text-sm font-semibold bg-[#1A1A18] text-white px-5 py-2.5 rounded hover:bg-[#C8102E] transition-colors">
-            Start free
+            Join beta
           </Link>
         </div>
       </nav>
@@ -243,13 +243,13 @@ export default function InvestorUpdateEmailPage() {
             Complement your email updates with a visual board report
           </p>
           <p className="font-[family-name:var(--font-body)] text-white/70 text-sm leading-relaxed mb-6">
-            DeckBrief generates a professional board report deck automatically from your metrics — a visual complement to your text investor updates. Share the PDF with your board 48 hours before the meeting, send the text update to all investors monthly.
+            Enter your core metrics and notes. BoardBrief drafts an executive summary, lays out the KPI grid, keeps your highlights, challenges, and asks visible, and exports a PDF for you to review.
           </p>
           <Link
             href="/auth/signup"
             className="font-[family-name:var(--font-data)] inline-flex items-center gap-2 bg-[#C8102E] text-white px-6 py-3 rounded text-sm font-semibold hover:bg-[#A00E26] transition-colors"
           >
-            Generate Your Board Report Free →
+            Create a free beta update →
           </Link>
         </div>
 
@@ -308,7 +308,7 @@ export default function InvestorUpdateEmailPage() {
         <div className="border border-[#C8102E] rounded p-8">
           <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-3">Pair your email update with a visual board pack</p>
           <p className="font-[family-name:var(--font-heading)] text-xl font-bold text-[#1A1A18] mb-3 leading-tight">
-            Board report generated in 60 seconds
+            Board report generated in minutes
           </p>
           <p className="font-[family-name:var(--font-body)] text-sm text-[#6B6456] leading-relaxed mb-6">
             Send the email update to all investors. Share the BoardBrief PDF with your board before the meeting. Both done before your coffee goes cold.
@@ -317,7 +317,7 @@ export default function InvestorUpdateEmailPage() {
             href="/auth/signup"
             className="font-[family-name:var(--font-data)] inline-flex items-center gap-2 bg-[#C8102E] text-white px-6 py-3 rounded text-sm font-semibold hover:bg-[#A00E26] transition-colors"
           >
-            Generate Your Board Report Free →
+            Create a free beta update →
           </Link>
         </div>
 

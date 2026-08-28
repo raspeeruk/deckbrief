@@ -81,7 +81,7 @@ export default function FinancialModelForStartupsPage() {
         <div className="flex items-center gap-6">
           <Link href="/auth/login" className="font-[family-name:var(--font-data)] text-sm font-medium text-[#6B6456] hover:text-[#1A1A18] transition-colors">Login</Link>
           <Link href="/auth/signup" className="font-[family-name:var(--font-data)] text-sm font-semibold bg-[#1A1A18] text-white px-5 py-2.5 rounded hover:bg-[#C8102E] transition-colors">
-            Start free
+            Join beta
           </Link>
         </div>
       </nav>
@@ -191,18 +191,18 @@ export default function FinancialModelForStartupsPage() {
         </section>
 
         <div className="bg-[#1A1A18] rounded p-8 mb-16">
-          <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-3">DeckBrief</p>
+          <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-3">BoardBrief</p>
           <p className="font-[family-name:var(--font-heading)] text-xl font-bold text-white mb-3 leading-tight">
-            Generate standardised financial summary slides from your model outputs
+            Turn verified headline metrics into a consistent update
           </p>
           <p className="font-[family-name:var(--font-body)] text-white/70 text-sm leading-relaxed mb-6">
-            Paste your P&L projections into DeckBrief and get the financial summary slide, KPI grid, and runway projection formatted for board reports and investor presentations.
+            Enter your core metrics and notes. BoardBrief drafts an executive summary, lays out the KPI grid, keeps your highlights, challenges, and asks visible, and exports a PDF for you to review.
           </p>
           <Link
             href="/auth/signup"
             className="font-[family-name:var(--font-data)] inline-flex items-center gap-2 bg-[#C8102E] text-white px-6 py-3 rounded text-sm font-semibold hover:bg-[#A00E26] transition-colors"
           >
-            Generate Your Financial Slides Free →
+            Create a free beta update →
           </Link>
         </div>
 
@@ -224,16 +224,16 @@ export default function FinancialModelForStartupsPage() {
         <div className="border border-[#C8102E] rounded p-8">
           <p className="font-[family-name:var(--font-data)] text-[10px] font-bold text-[#C8102E] uppercase tracking-widest mb-3">From model to board pack</p>
           <p className="font-[family-name:var(--font-heading)] text-xl font-bold text-[#1A1A18] mb-3 leading-tight">
-            Turn your financial model into a board-ready slide in 60 seconds
+            Turn your financial model into a board-ready slide in minutes
           </p>
           <p className="font-[family-name:var(--font-body)] text-sm text-[#6B6456] leading-relaxed mb-6">
-            DeckBrief formats your financial projections into the standardised output that investors and board members expect.
+            BoardBrief formats your financial projections into the standardised output that investors and board members expect.
           </p>
           <Link
             href="/auth/signup"
             className="font-[family-name:var(--font-data)] inline-flex items-center gap-2 bg-[#C8102E] text-white px-6 py-3 rounded text-sm font-semibold hover:bg-[#A00E26] transition-colors"
           >
-            Generate Your Financial Slides Free →
+            Create a free beta update →
           </Link>
         </div>
 

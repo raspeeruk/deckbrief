@@ -1,5 +1,4 @@
-import type { Person, Organization, InferenceStats, ConfidenceLevel } from '@/types'
-import { SENIORITY_SCORES } from './seniority'
+import type { Person, InferenceStats, ConfidenceLevel } from '@/types'
 
 export function calculateConfidence(
   people: Map<string, Person>,

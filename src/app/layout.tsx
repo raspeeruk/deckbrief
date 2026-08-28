@@ -28,10 +28,10 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: 'BoardBrief — Investor updates that write themselves',
-  description: 'Paste your MRR, burn, milestones. BoardBrief formats a Sequoia-style investor update in seconds. The board update your investors actually want to read.',
+  description: 'Turn MRR, burn, milestones, and notes into a structured investor update with AI, then export it as a PDF.',
   openGraph: {
     title: 'BoardBrief — Investor updates that write themselves',
-    description: 'Paste your MRR, burn, milestones. BoardBrief formats a Sequoia-style investor update in seconds.',
+    description: 'Turn MRR, burn, milestones, and notes into a structured investor update with AI.',
     type: 'website',
   },
 }

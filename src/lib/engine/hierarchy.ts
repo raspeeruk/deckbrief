@@ -1,4 +1,4 @@
-import type { Person, ConfidenceLevel, RelationshipSource, Organization } from '@/types'
+import type { Person, ConfidenceLevel, RelationshipSource } from '@/types'
 import { SENIORITY_SCORES } from './seniority'
 
 interface HierarchyResult {

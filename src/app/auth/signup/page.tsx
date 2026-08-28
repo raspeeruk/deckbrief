@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/client'
+import { trackEvent } from '@/lib/analytics'
 
 export default function SignupPage() {
   const [email, setEmail] = useState('')
@@ -10,25 +10,25 @@ export default function SignupPage() {
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [website, setWebsite] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
     setLoading(true)
 
-    const supabase = createClient()
-    const { error: authError } = await supabase.auth.signInWithOtp({
-      email,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
-        data: { company_name: companyName || undefined, source_site: "deckbrief" },
-      },
+    const response = await fetch('/api/auth/magic-link', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ intent: 'signup', email, companyName, website }),
     })
+    const data = await response.json().catch(() => ({}))
 
     setLoading(false)
-    if (authError) {
-      setError(authError.message)
+    if (!response.ok) {
+      setError(typeof data.error === 'string' ? data.error : 'Could not send a sign-in link')
     } else {
+      trackEvent('magic_link_requested', { intent: 'signup' })
       setSent(true)
     }
   }
@@ -49,7 +49,7 @@ export default function SignupPage() {
             We sent a magic link to <span className="font-medium text-[#1A1A18]">{email}</span>
           </p>
           <p className="text-xs text-[#6B6456]">
-            Click the link to activate your 7-day free trial. No card required.
+            Open the secure BoardBrief link to finish signing in. It expires in one hour.
           </p>
         </div>
       </div>
@@ -67,10 +67,10 @@ export default function SignupPage() {
 
         <div className="bg-[#FFFFFF] border border-[#E5E0D5] rounded-lg p-8">
           <h1 className="font-[family-name:var(--font-heading)] text-xl font-semibold text-[#1A1A18] mb-1">
-            Start your free trial
+            Join the free beta
           </h1>
           <p className="text-sm text-[#6B6456] mb-6">
-            7 days free. Clean PDF exports. No card required.
+            Create and export board updates free while BoardBrief is in beta.
           </p>
 
           <form onSubmit={handleSubmit}>
@@ -85,6 +85,16 @@ export default function SignupPage() {
               autoFocus
               placeholder="you@company.com"
               className="w-full text-sm border border-[#E5E0D5] rounded-md px-3 py-2.5 bg-white text-[#1A1A18] placeholder:text-[#6B6456]/50 focus:outline-none focus:ring-2 focus:ring-[#C8102E] mb-4"
+            />
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={event => setWebsite(event.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="sr-only"
             />
 
             <label className="block text-xs font-medium text-[#6B6456] uppercase tracking-wide mb-1.5">

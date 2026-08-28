@@ -43,7 +43,6 @@ export async function generatePdf(opts: PdfOptions): Promise<Blob> {
   const W = 297
   const H = 210
 
-  const isDark = isColorDark(t.colors.background)
   const bg = hexToRgb(t.colors.background)
   const textColor = hexToRgb(t.colors.text)
   const secondaryColor = hexToRgb(t.colors.textSecondary)
@@ -316,9 +315,4 @@ export async function generatePdf(opts: PdfOptions): Promise<Blob> {
 
 function truncate(s: string, max: number): string {
   return s.length > max ? s.slice(0, max - 1) + '…' : s
-}
-
-function isColorDark(hex: string): boolean {
-  const [r, g, b] = hexToRgb(hex)
-  return (r * 299 + g * 587 + b * 114) / 1000 < 128
 }

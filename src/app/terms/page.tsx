@@ -20,7 +20,7 @@ export default function TermsPage() {
         <div className="flex items-center gap-6">
           <Link href="/auth/login" className="font-[family-name:var(--font-data)] text-sm font-medium text-[#6B6456] hover:text-[#1A1A18] transition-colors">Login</Link>
           <Link href="/auth/signup" className="font-[family-name:var(--font-data)] text-sm font-semibold bg-[#1A1A18] text-white px-5 py-2.5 rounded hover:bg-[#C8102E] transition-colors">
-            Start free
+            Join beta
           </Link>
         </div>
       </nav>
@@ -40,7 +40,7 @@ export default function TermsPage() {
         <p className="font-[family-name:var(--font-body)] text-lg text-[#6B6456] leading-relaxed mb-6">
           These terms are the agreement between you and Two Cores Operations Ltd, a company registered in England and Wales, for your use of BoardBrief at deckbrief.com. By creating an account or using the service, you agree to them. If you are using BoardBrief on behalf of a company, you confirm you have authority to accept these terms for that company.
         </p>
-        <p className="font-[family-name:var(--font-data)] text-xs text-[#6B6456]">Last updated: 4 July 2026</p>
+        <p className="font-[family-name:var(--font-data)] text-xs text-[#6B6456]">Last updated: 28 August 2026</p>
       </header>
 
       <main className="max-w-[768px] mx-auto px-6 pb-24">
@@ -49,10 +49,10 @@ export default function TermsPage() {
           <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#1A1A18] mb-2">1. The service</h2>
           <div className="h-0.5 w-12 bg-[#C8102E] mb-8" />
           <p className="font-[family-name:var(--font-body)] text-[#6B6456] leading-relaxed mb-4">
-            BoardBrief turns the company information you provide (metrics such as MRR, ARR, burn, runway, headcount, customers, churn, and NRR, plus notes on highlights, challenges, and asks) into a formatted investor or board update. AI drafts the narrative sections, you review and adjust the result, and you export it as a PDF. Saved updates are available in your dashboard, subject to your plan's limits.
+            BoardBrief turns the company information you provide (metrics such as MRR, ARR, burn, runway, headcount, customers, churn, and NRR, plus notes on highlights, challenges, and asks) into a formatted investor or board update. AI drafts the narrative sections, you review the result, and you export it as a PDF. Saved updates are available in your dashboard.
           </p>
           <p className="font-[family-name:var(--font-body)] text-[#6B6456] leading-relaxed">
-            We are constantly improving BoardBrief, so features may change over time. We will not materially reduce the core functionality of a paid plan during a period you have already paid for.
+            BoardBrief is in beta, so features may change as we learn from use. We will describe material changes on the site or by email where appropriate.
           </p>
         </section>
 
@@ -68,15 +68,11 @@ export default function TermsPage() {
         </section>
 
         <section className="mb-16">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#1A1A18] mb-2">3. Plans, trials, and billing</h2>
+          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#1A1A18] mb-2">3. Beta access</h2>
           <div className="h-0.5 w-12 bg-[#C8102E] mb-8" />
-          <ul className="list-disc pl-5 space-y-3 font-[family-name:var(--font-body)] text-[#6B6456] leading-relaxed mb-4">
-            <li><span className="font-semibold text-[#1A1A18]">Free plan.</span> Includes a limited number of updates per month, exports that carry BoardBrief branding, and limited update history, as described on our pricing section. We may adjust free plan limits from time to time.</li>
-            <li><span className="font-semibold text-[#1A1A18]">Paid plans.</span> Pro and Team are monthly subscriptions. Current prices are shown on the site and confirmed at checkout before you pay. Payments are processed by Stripe.</li>
-            <li><span className="font-semibold text-[#1A1A18]">Trials.</span> Where we offer a free trial, its length is shown at signup and no card is required to start. If you do not subscribe by the end of the trial, your account continues on free plan limits.</li>
-            <li><span className="font-semibold text-[#1A1A18]">Renewal and cancellation.</span> Subscriptions renew automatically each month until cancelled. You can cancel at any time from your billing settings; you keep access to paid features until the end of the period you have paid for. Except where the law requires otherwise, payments already made are not refunded for partial periods.</li>
-            <li><span className="font-semibold text-[#1A1A18]">Price changes.</span> We may change prices with reasonable advance notice. Changes take effect from your next billing period, and you can cancel before they apply.</li>
-          </ul>
+          <p className="font-[family-name:var(--font-body)] text-[#6B6456] leading-relaxed mb-4">
+            BoardBrief is currently free during beta and does not take payment or require card details. We may introduce optional paid plans later. If we do, the price, included features, renewal terms, and cancellation process will be shown clearly before you agree to any charge.
+          </p>
         </section>
 
         <section className="mb-16">
