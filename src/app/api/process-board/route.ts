@@ -29,32 +29,27 @@ export async function POST(req: NextRequest) {
       })
     }
 
-    const encoder = new TextEncoder()
+    // Complete the work before returning. Netlify can suspend work started inside
+    // a ReadableStream controller after the route handler itself has returned.
+    const events: string[] = []
+    const send = (data: Record<string, unknown>) => {
+      events.push(`data: ${JSON.stringify(data)}\n\n`)
+    }
 
-    const stream = new ReadableStream({
-      async start(controller) {
-        const send = (data: Record<string, unknown>) => {
-          controller.enqueue(encoder.encode(`data: ${JSON.stringify(data)}\n\n`))
-        }
+    try {
+      const update = await runBoardPipeline(input, (progress) => {
+        send({ type: 'progress', ...progress })
+      })
 
-        try {
-          const update = await runBoardPipeline(input, (progress) => {
-            send({ type: 'progress', ...progress })
-          })
+      await setBoardUpdate(update, user.id)
 
-          await setBoardUpdate(update, user.id)
+      send({ type: 'progress', step: 'Complete', progress: 100 })
+      send({ type: 'complete', updateId: update.id })
+    } catch (error) {
+      send({ type: 'error', error: error instanceof Error ? error.message : 'Processing failed' })
+    }
 
-          send({ type: 'progress', step: 'Complete', progress: 100 })
-          send({ type: 'complete', updateId: update.id })
-        } catch (error) {
-          send({ type: 'error', error: error instanceof Error ? error.message : 'Processing failed' })
-        } finally {
-          controller.close()
-        }
-      },
-    })
-
-    return new Response(stream, {
+    return new Response(events.join(''), {
       headers: {
         'Content-Type': 'text/event-stream',
         'Cache-Control': 'no-cache',

@@ -14,6 +14,8 @@ export async function createAnthropicMessage(request: AnthropicMessageRequest): 
 
   const response = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
+    cache: 'no-store',
+    signal: AbortSignal.timeout(30_000),
     headers: {
       'x-api-key': apiKey,
       'anthropic-version': '2023-06-01',
