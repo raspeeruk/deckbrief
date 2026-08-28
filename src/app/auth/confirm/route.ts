@@ -27,11 +27,11 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type })
     if (!error) {
       const outcome = type === 'signup' ? 'signup' : 'login'
-      const response = NextResponse.redirect(new URL(`${next}${next.includes('?') ? '&' : '?'}auth=${outcome}`, request.url))
+      const response = NextResponse.redirect(new URL(`${next}${next.includes('?') ? '&' : '?'}auth=${outcome}`, 'https://deckbrief.com'))
       response.headers.set('Referrer-Policy', 'no-referrer')
       return response
     }
   }
 
-  return NextResponse.redirect(new URL('/auth/login?error=expired', request.url))
+  return NextResponse.redirect(new URL('/auth/login?error=expired', 'https://deckbrief.com'))
 }

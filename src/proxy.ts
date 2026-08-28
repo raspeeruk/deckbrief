@@ -30,15 +30,13 @@ export async function proxy(request: NextRequest) {
 
   // Protected routes — redirect to login if no auth
   if (pathname.startsWith('/app') && !user) {
-    const url = request.nextUrl.clone()
-    url.pathname = '/auth/login'
+    const url = new URL('/auth/login', 'https://deckbrief.com')
     return NextResponse.redirect(url)
   }
 
   // Auth pages — redirect to dashboard if already signed in
   if (pathname.startsWith('/auth') && user && !pathname.startsWith('/auth/callback')) {
-    const url = request.nextUrl.clone()
-    url.pathname = '/app/dashboard'
+    const url = new URL('/app/dashboard', 'https://deckbrief.com')
     return NextResponse.redirect(url)
   }
 
