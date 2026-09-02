@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/board-meeting-agenda" },
   title: 'Board Meeting Agenda: The Exact Format VCs Expect (2025 Guide)',
   description: 'The standard board meeting agenda structure that VCs expect — with time allocations, pre-read materials, and the mistakes that erode investor trust.',
   keywords: ['board meeting agenda', 'startup board meeting agenda', 'board meeting agenda template'],

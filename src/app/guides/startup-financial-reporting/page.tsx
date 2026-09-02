@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/startup-financial-reporting" },
   title: 'Startup Financial Reporting: What Your Board Needs to See',
   description: 'Financial reporting for startups explained — which statements matter at each stage, how to present P&L and cash flow to a board, common accounting mistakes, and the format investors expect.',
   keywords: ['startup financial reporting', 'startup financial statements', 'financial reporting for startups', 'startup board financials'],

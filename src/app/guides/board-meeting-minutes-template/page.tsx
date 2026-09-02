@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/board-meeting-minutes-template" },
   title: 'Board Meeting Minutes Template: Free Download + Guide',
   description: 'How to write board meeting minutes for a startup — with template structure, legal requirements, what to include and exclude, and the formatting that protects your company.',
   keywords: ['board meeting minutes template', 'how to write board minutes', 'startup board minutes', 'board meeting minutes format'],

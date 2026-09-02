@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/startup-kpis" },
   title: 'Startup KPIs: The Metrics That Actually Matter at Each Stage',
   description: 'Which startup KPIs matter at pre-product, early stage, and growth stage — with formulas, benchmarks, and the one metric that matters at each stage.',
   keywords: ['startup KPIs', 'startup metrics to track', 'key metrics for startups'],

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides" },
   title: 'Startup Board Guides: Templates, Metrics & Best Practices',
   description: 'Free guides for startup founders — board report templates, SaaS metrics dashboards, investor update formats, financial reporting, runway calculators, and everything you need to run a professional board process.',
   keywords: ['startup board guides', 'board report template', 'SaaS metrics', 'investor update template', 'startup financial reporting'],

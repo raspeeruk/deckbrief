@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/cap-table-for-board-meetings" },
   title: 'Cap Table Presentation: How to Show Ownership at Board Level',
   description: 'What to include in a board cap table, the difference between basic and fully-diluted, how to present waterfall analysis, and the cap table mistakes that confuse board members.',
   keywords: ['cap table board meeting', 'cap table presentation', 'fully diluted cap table', 'waterfall analysis', 'startup cap table'],

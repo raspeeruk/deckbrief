@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/burn-rate-analysis" },
   title: 'Burn Rate Analysis: Gross vs Net Burn Explained',
   description: 'Burn rate analysis for startups — gross vs net burn explained with formulas, the burn multiple framework, stage benchmarks, and how to present burn data to your board effectively.',
   keywords: ['burn rate analysis', 'gross vs net burn rate', 'startup burn rate', 'burn multiple'],

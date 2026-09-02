@@ -1,7 +1,10 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = { title: 'Message Sent | BoardBrief' }
+export const metadata: Metadata = {
+  title: 'Message Sent | BoardBrief',
+  robots: { index: false, follow: false },
+}
 
 export default function ThanksPage() {
   return (

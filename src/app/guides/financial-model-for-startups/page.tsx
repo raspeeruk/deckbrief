@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/financial-model-for-startups" },
   title: 'Financial Model for Startups: What You Need and How to Build It',
   description: 'The 3-statement model explained for founders — which startups need all three, how to model each revenue type, and the common financial model mistakes that kill fundraises.',
   keywords: ['financial model startup', 'startup financial model', 'three statement model', 'financial projections startup', 'SaaS financial model'],

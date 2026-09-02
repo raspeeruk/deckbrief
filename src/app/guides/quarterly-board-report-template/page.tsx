@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/quarterly-board-report-template" },
   title: 'Quarterly Board Report Template: What to Include (2025 Guide)',
   description: 'The complete quarterly board report template — section-by-section breakdown, executive summary formula, financial presentation format, and the quarterly cadence that builds investor confidence.',
   keywords: ['quarterly board report template', 'board report format', 'quarterly board pack', 'board report structure'],

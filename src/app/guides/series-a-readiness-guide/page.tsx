@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/series-a-readiness-guide" },
   title: 'Series A Readiness: The Metrics Investors Expect to See',
   description: 'The bar for Series A has risen. Here are the MRR, churn, and unit economics benchmarks UK/EU investors expect — plus the board reporting maturity that signals you\'re ready.',
   keywords: ['series a readiness', 'series a metrics', 'series a requirements', 'series a MRR', 'startup series a'],

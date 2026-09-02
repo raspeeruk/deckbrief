@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/terms' },
   title: 'Terms of Service | BoardBrief',
   description: 'The terms that govern your use of BoardBrief, the AI investor update generator operated by Two Cores Operations Ltd.',
 }

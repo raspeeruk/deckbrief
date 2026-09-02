@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/mrr-growth-calculation" },
   title: 'How to Calculate MRR Growth: Formulas + Examples',
   description: 'MRR growth calculation explained with formulas, worked examples, component breakdown (new, expansion, contraction, churn), and benchmarks by stage for SaaS founders.',
   keywords: ['MRR growth calculation', 'monthly recurring revenue growth', 'MRR formula', 'how to calculate MRR'],

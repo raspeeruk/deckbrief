@@ -27,6 +27,7 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://deckbrief.com'),
   title: 'BoardBrief — Investor updates that write themselves',
   description: 'Turn MRR, burn, milestones, and notes into a structured investor update with AI, then export it as a PDF.',
   openGraph: {

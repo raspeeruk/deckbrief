@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Contact Us | BoardBrief',
   description: 'Get in touch with the BoardBrief team.',
+  alternates: { canonical: '/contact' },
 }
 
 export default function ContactPage() {

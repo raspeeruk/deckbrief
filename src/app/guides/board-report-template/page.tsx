@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/board-report-template" },
   title: 'Board Report Template: What to Include at Each Funding Stage',
   description: 'A board report template covering all 7 sections VCs expect — with stage-by-stage format guidance, financial statement advice, and how to present bad news.',
   keywords: ['board report template', 'board pack template', 'startup board pack'],

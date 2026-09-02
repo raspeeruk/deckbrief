@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/investor-update-email-template" },
   title: 'Investor Update Email Template: Monthly Format That Works',
   description: 'The monthly investor update email template that gets read and builds trust — with subject line formula, 6-section structure, metric presentation, and real examples from funded startups.',
   keywords: ['investor update email template', 'monthly investor update', 'investor update format', 'how to write investor updates'],

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/privacy' },
   title: 'Privacy Policy | BoardBrief',
   description: 'How BoardBrief collects, uses, and protects your personal data and board content. Operated by Two Cores Operations Ltd.',
 }

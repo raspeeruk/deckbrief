@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/fundraising-deck-guide" },
   title: 'The Fundraising Deck: What Investors Actually Want to See (Slide by Slide)',
   description: 'The 12 slides every seed and Series A deck needs — with slide-by-slide guidance on what works, what fails, and how to frame traction at every stage.',
   keywords: ['fundraising deck', 'pitch deck slides', 'investor deck', 'seed deck', 'series a pitch deck'],

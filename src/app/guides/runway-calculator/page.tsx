@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/runway-calculator" },
   title: 'Startup Runway Calculator: How Many Months Do You Have?',
   description: 'Calculate your startup runway with formulas, examples, and benchmarks. Understand cash runway at current vs planned burn, when to start fundraising, and how to extend runway without cutting growth.',
   keywords: ['startup runway calculator', 'burn rate runway', 'cash runway formula', 'startup runway months'],

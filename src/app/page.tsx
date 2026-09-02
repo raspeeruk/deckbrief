@@ -1,5 +1,10 @@
 import Link from 'next/link'
 import { NewsletterForm } from '@/components/newsletter-form'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
 
 export default function LandingPage() {
   return (
