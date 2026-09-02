@@ -2,13 +2,12 @@ import type { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://deckbrief.com'
-  const lastModified = new Date('2026-08-28')
   return [
-    { url: base, lastModified, changeFrequency: 'weekly', priority: 1 },
-    { url: `${base}/contact`, lastModified, changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${base}/privacy`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${base}/terms`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${base}/guides`, lastModified, changeFrequency: 'monthly', priority: 0.7 },
+    { url: base, changeFrequency: 'weekly', priority: 1 },
+    { url: `${base}/contact`, changeFrequency: 'yearly', priority: 0.4 },
+    { url: `${base}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${base}/terms`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${base}/guides`, changeFrequency: 'monthly', priority: 0.7 },
     ...[
       'board-report-template',
       'investor-update-email',
@@ -28,7 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       'burn-rate-analysis',
     ].map(slug => ({
       url: `${base}/guides/${slug}`,
-      lastModified,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
