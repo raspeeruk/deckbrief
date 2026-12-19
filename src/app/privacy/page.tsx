@@ -4,15 +4,12 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
   title: 'Privacy Policy | BoardBrief',
-  description: 'How BoardBrief collects, uses, and protects your personal data and board content. Operated by Two Cores Operations Ltd.',
+  description: 'How BoardBrief collects, uses, and protects your personal data. Operated by Baxter House Consultants Ltd.',
 }
 
 const processors = [
-  { name: 'Supabase', detail: 'Runs our database and authentication. Stores your account details, saved updates, and the one-time tokens used for magic-link sign in.' },
-  { name: 'Anthropic', detail: 'Provides the Claude AI model that drafts the narrative in your updates. The metrics and notes you submit are sent to Anthropic only so your brief can be generated. Anthropic says API inputs and outputs are not used for training by default and are normally deleted from its systems within 30 days, subject to its policy exceptions.' },
-  { name: 'Resend', detail: 'Delivers the BoardBrief-branded magic-link emails used to sign in. We send Resend your email address and the secure, single-use sign-in link.' },
-  { name: 'Google', detail: 'We use Google Analytics 4 to understand how the site is used (pages viewed, approximate location, device and browser type). This relies on analytics cookies.' },
-  { name: 'Netlify', detail: 'Hosts the site and processes submissions from our contact form and newsletter signup. Like any host, it keeps standard server logs that include IP addresses.' },
+  { name: 'Google', detail: 'We use Google Analytics 4 (when consented) to understand how the site is used (pages viewed, approximate location, device and browser type). This relies on analytics cookies.' },
+  { name: 'Netlify', detail: 'Hosts the static site and processes submissions from our contact form and newsletter signup. Like any host, it keeps standard server logs that include IP addresses.' },
 ]
 
 const rights = [
@@ -58,7 +55,7 @@ export default function PrivacyPage() {
         <p className="font-[family-name:var(--font-body)] text-lg text-[#6B6456] leading-relaxed mb-6">
           BoardBrief exists to turn your numbers into a brief your board wants to read, not to collect data about you. This policy explains what we collect through deckbrief.com, why we collect it, who we share it with, and the choices you have.
         </p>
-        <p className="font-[family-name:var(--font-data)] text-xs text-[#6B6456]">Last updated: 28 August 2026</p>
+        <p className="font-[family-name:var(--font-data)] text-xs text-[#6B6456]">Last updated: 19 December 2026</p>
       </header>
 
       <main className="max-w-[768px] mx-auto px-6 pb-24">
@@ -67,7 +64,7 @@ export default function PrivacyPage() {
           <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#1A1A18] mb-2">Who we are</h2>
           <div className="h-0.5 w-12 bg-[#C8102E] mb-8" />
           <p className="font-[family-name:var(--font-body)] text-[#6B6456] leading-relaxed mb-4">
-            BoardBrief is operated by Two Cores Operations Ltd, a company registered in England and Wales ("we", "us", "our"). We are the data controller for the personal data described in this policy.
+            BoardBrief is operated by Baxter House Consultants Ltd, a company registered in England and Wales ("we", "us", "our"). We are the data controller for the personal data described in this policy.
           </p>
           <p className="font-[family-name:var(--font-body)] text-[#6B6456] leading-relaxed">
             If you have any question about this policy or your data, reach us through the <Link href="/contact" className="text-[#C8102E] font-medium hover:underline">contact page</Link>.
@@ -78,14 +75,9 @@ export default function PrivacyPage() {
           <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#1A1A18] mb-2">What we collect</h2>
           <div className="h-0.5 w-12 bg-[#C8102E] mb-8" />
 
-          <h3 className="font-[family-name:var(--font-heading)] text-base font-bold text-[#1A1A18] mb-2">Account information</h3>
+          <h3 className="font-[family-name:var(--font-heading)] text-base font-bold text-[#1A1A18] mb-2">Beta status</h3>
           <p className="font-[family-name:var(--font-body)] text-[#6B6456] leading-relaxed mb-6">
-            When you sign up we collect your email address and, optionally, your company name. We use magic-link sign in, so we never collect or store a password. We also use a one-way hash of your network address for short-lived abuse prevention; the raw address is not stored in that rate-limit record.
-          </p>
-
-          <h3 className="font-[family-name:var(--font-heading)] text-base font-bold text-[#1A1A18] mb-2">Content you provide</h3>
-          <p className="font-[family-name:var(--font-body)] text-[#6B6456] leading-relaxed mb-6">
-            To generate an update you enter company information such as your company name, reporting period, metrics (for example MRR, ARR, burn, runway, headcount, customers, churn, and NRR), and notes covering highlights, challenges, and asks. This content is stored in our database against your account so your update history is available in your dashboard.
+            The interactive BoardBrief beta is currently paused. Account sign-in, interactive brief generation, and cloud database storage are disabled while the site operates as a static resource for startup board guides and templates.
           </p>
 
           <h3 className="font-[family-name:var(--font-heading)] text-base font-bold text-[#1A1A18] mb-2">Usage data</h3>

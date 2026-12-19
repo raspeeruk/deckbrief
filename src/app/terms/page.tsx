@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   alternates: { canonical: '/terms' },
   title: 'Terms of Service | BoardBrief',
-  description: 'The terms that govern your use of BoardBrief, the AI investor update generator operated by Two Cores Operations Ltd.',
+  description: 'The terms that govern your use of BoardBrief, operated by Baxter House Consultants Ltd.',
 }
 
 export default function TermsPage() {
@@ -39,9 +39,9 @@ export default function TermsPage() {
           Terms of Service
         </h1>
         <p className="font-[family-name:var(--font-body)] text-lg text-[#6B6456] leading-relaxed mb-6">
-          These terms are the agreement between you and Two Cores Operations Ltd, a company registered in England and Wales, for your use of BoardBrief at deckbrief.com. By creating an account or using the service, you agree to them. If you are using BoardBrief on behalf of a company, you confirm you have authority to accept these terms for that company.
+          These terms are the agreement between you and Baxter House Consultants Ltd, a company registered in England and Wales, for your use of BoardBrief at deckbrief.com. By using the site, you agree to them. If you are using BoardBrief on behalf of a company, you confirm you have authority to accept these terms for that company.
         </p>
-        <p className="font-[family-name:var(--font-data)] text-xs text-[#6B6456]">Last updated: 28 August 2026</p>
+        <p className="font-[family-name:var(--font-data)] text-xs text-[#6B6456]">Last updated: 19 December 2026</p>
       </header>
 
       <main className="max-w-[768px] mx-auto px-6 pb-24">

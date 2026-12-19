@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server'
 
-export async function POST() {
-  return NextResponse.json(
-    { error: 'Billing is not available during the free beta' },
-    { status: 503 }
-  )
-}
+const PAUSED = { error: 'BoardBrief beta is paused' }
+
+export async function GET() { return NextResponse.json(PAUSED, { status: 410 }) }
+export async function POST() { return NextResponse.json(PAUSED, { status: 410 }) }
