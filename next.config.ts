@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
     const contentSecurityPolicy = [
       "default-src 'self'",
       "base-uri 'self'",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://rogerson-signups.netlify.app",
+      "connect-src 'self' https://*.google-analytics.com https://rogerson-signups.netlify.app",
       "font-src 'self' data:",
       "form-action 'self'",
       "frame-ancestors 'none'",
